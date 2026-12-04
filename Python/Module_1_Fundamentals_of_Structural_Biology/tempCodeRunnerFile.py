@@ -1,0 +1,1 @@
+subprocess.Popen([r"C:\Users\germa\AppData\Local\Schrodinger\PyMOL2\PyMOLWin.exe", nombre_pml])

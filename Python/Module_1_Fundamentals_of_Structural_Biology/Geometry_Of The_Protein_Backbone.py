@@ -3,7 +3,8 @@
 ## Bloque 1: Carga de datos y jerarquía estrucural
 
 import os # Acceso módulo os-interfaz Python-interactuar SO
-import numpy as np 
+import numpy as np
+import subprocess  
 from Bio.PDB import PDBList, PDBParser # Bio.PDB = módulo Biopython--Estructuras 3D macromoléculas
 from Bio.SeqUtils import seq1
 
@@ -63,3 +64,27 @@ for i, dist in enumerate(distancias):
 
 print(f"Distancia mínima: {distancias.min():.2f} Å | Máxima: {distancias.max():.2f} Å | Promedio: {distancias.mean():.2f} Å")
 print(f"Rupturas detectadas (> 4.2 Å): {rupturas}")
+
+## Bloque 4: Automatización de PyMOL (Visualización estructural)
+
+# 1. Definir la ruta del script .pml dentro de la misma carpeta del proyecto
+nombre_pml = os.path.join(CARPETA_ACTUAL,"render_1MBO.pml")
+
+# 2. Escritura de los comandos de PyMOL en el archivo "render_1MBO"
+with open (nombre_pml,"w") as f: # Crea el archivo de texto .pml
+    f.write(f'load"{archivo_pdb}",mioglobina\n')
+    f.write("hide everything\n")
+    f.write("remove resn HOH\n")
+    f.write("show cartoon,mioglobina\n")
+    f.write("color slate,mioglona\n")
+
+    # Resaltar el grupo Hemo (HEM) y la histidina proximal (His 93)
+    f.write("select grupo_hemo,resn HEM\n")
+    f.write("show sticks, grupo_hemo\n")
+    f.write("color firebrick, grupo_hemo\n")
+    f.write("select his_proximal, resi 93 and name CB+CG+ND1+CD2+CE1+NE2\n")
+    f.write("show sticks, his_proximal\n")
+    f.write("color yellow, his_proximal\n")
+    f.write("zoom grupo_hemo,10\n")
+# 3. Lanzar PyMOL ejecutando el script recién creado
+subprocess.Popen([r"C:\Users\germa\AppData\Local\Schrodinger\PyMOL2\PyMOLWin.exe", nombre_pml])
