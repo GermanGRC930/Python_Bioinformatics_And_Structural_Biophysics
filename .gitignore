@@ -1,0 +1,1 @@
+*.asv, *.exe, __pycache__/, *.pdf # Ignore temporary files, executables, and cache directories
