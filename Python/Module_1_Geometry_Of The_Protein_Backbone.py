@@ -42,7 +42,7 @@ for residuo in cadena:
 # Filtro 2: Verificar que el C_alfa exista en el residuo
     if hetero_flag == " " and "CA" in residuo:
         secuencia_1letra += seq1(residuo.get_resname())
-        coordenadas_ca.append(residuo["CA"].get_coord())
+        coordenadas_ca.append(residuo["CA"].get_coord()) # Extraxion del vector de posición en Angstroms
         numeros_residuo.append(residuo.id[1])
 
 print (f"Cadena cargada con éxito. Total de elementos sin filtrar: {len(cadena)}")
