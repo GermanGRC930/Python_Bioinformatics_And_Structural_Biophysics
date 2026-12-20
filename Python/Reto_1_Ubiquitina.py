@@ -50,7 +50,7 @@ def analizar_ubiquitina(pdb_id="1UBQ"):
     print(f"Cadena cargada con éxito. Total de elementos sin filtrar: {len(cadena)}")
     print(f"Total de aminoácidos estándar filtrados: {len(coordenadas_ca)}")
     print(f"Primeros 10 residuos: {secuencia_1letra[:10]}")
-
+    #yapf: disable
     ## Cálculo vectorial de distancias y auditoria de continuidad con Pandas
     df = pd.DataFrame({                        # Dataframe en Pandas en Excel sería como una tabla
          "Residuo": numeros_residuo,
@@ -59,9 +59,10 @@ def analizar_ubiquitina(pdb_id="1UBQ"):
          "CA_y":[c[1] for c in coordenadas_ca],
          "CA_z":[c[2] for c in coordenadas_ca],
     })
+
     # Calcular distancias C_alfa con shift
     df["dist_CA"] = np.sqrt((df["CA_x"].shift(-1) - df["CA_x"])**2 + (df["CA_y"].shift(-1) - df["CA_y"])**2 +
-                            (df["CA_z"].shift(-1) - df["CA_z"])**2).round(2)
+    (df["CA_z"].shift(-1) - df["CA_z"])**2).round(2)
 
     # Rupturas filtrado con Pandas
     rupturas = df[(df["dist_CA"] > 4.2) | (df["dist_CA"] < 3.4)]
